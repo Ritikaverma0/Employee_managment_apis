@@ -5,7 +5,7 @@ const db = require('./config/db');
 const swaggerUi = require('swagger-ui-express');
 const swaggerJsdoc = require('swagger-jsdoc');
 
-const PORT =5000;
+const PORT = process.env.PORT || 5000;
 
 
 const swaggerOptions = {
@@ -510,6 +510,6 @@ app.delete('/api/employees/:id' ,(req,res) =>{
  *       404:
  *         description: Employee not found.
  */
-app.listen(PORT, () => {
-    console.log(`Server is running on Port ${PORT}`);
-}); 
+app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Server running on port ${PORT}`);
+});
